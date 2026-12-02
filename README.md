@@ -93,3 +93,5 @@ No navigation suite is included in this revision, following your request to skip
 
 
 Medication table view: Patients → select a patient → Medication → grid icon beside Filter. The same grid control switches between the existing list and table layouts.
+
+See SCREENSHOT_AUDIT.md for the latest reference/source review, corrected mismatches and remaining visual verification limits. Dropdown choices use tablet bottom sheets; date/time and file selection still use browser controls.

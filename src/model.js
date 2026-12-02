@@ -49,11 +49,11 @@ export const TABS = [
   ['account', 'Account', 'account-circle-outline'],
 ];
 export const CARDS = [
-  ['Allergy', 'food-apple'], ['Vital', 'heart-pulse'], ['Medication', 'medical-bag'],
-  ['Prescriptions', 'pill'], ['Problem Log', 'clipboard-text-outline'], ['Medical History', 'history'],
-  ['Activity Routine', 'calendar', 'routine'], ['Schedule', 'calendar'],
-  ['Activity Overview', 'view-dashboard-outline', 'overview'], ['Activity Preference', 'star-outline', 'preferences'],
-  ['Photo Album', 'image'], ['Holiday', 'airplane'], ['Mobility Aids', 'walk'], ["Doctor's Note", 'doctor', 'notes'],
+  ['Allergy', 'allergy'], ['Vital', 'heart-pulse'], ['Medication', 'medical-bag'],
+  ['Prescriptions', 'bottle-tonic-plus'], ['Problem Log', 'alert'], ['Medical History', 'clipboard-text'],
+  ['Activity Routine', 'clock', 'routine'], ['Schedule', 'calendar'],
+  ['Activity Overview', 'view-list', 'overview'], ['Activity Preference', 'dumbbell', 'preferences'],
+  ['Photo Album', 'image'], ['Holiday', 'umbrella-beach'], ['Mobility Aids', 'wheelchair-accessibility'], ["Doctor's Note", 'doctor', 'notes'],
 ];
 export const PERSONAL_FIELDS = ['First Name', 'Last Name', 'Preferred Name', 'NRIC|sensitive', 'Date of Birth|date', 'Gender|radio|Male,Female', 'Address', 'Temporary Address?', 'Home Telephone No.?', 'Mobile No.?'];
 export const ADD_PATIENT_FIELDS = ['First Name', 'Last Name', 'Preferred Name', 'Preferred Language|select|Not to tell,English,Mandarin,Malay,Tamil,Hokkien,Cantonese', 'NRIC|sensitive', 'Date of Birth|date', 'Gender|radio|Male,Female', 'Address', 'Temporary Address?', 'Home Telephone No.?', 'Mobile No.?', 'Respite Care|radio|Yes,No', 'Start Date|date'];

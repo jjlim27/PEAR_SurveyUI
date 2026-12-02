@@ -202,3 +202,152 @@ td{text-align:left;vertical-align:top;padding:12px;min-width:150px;height:72px;f
 .schedule-scroll{padding:0;margin-left:16px;margin-right:16px;overflow-x:auto;isolation:isolate}
 .schedule-patient{z-index:5;background:#fff;opacity:1;box-shadow:-16px 0 0 #fff,3px 0 0 #fff}
 
+.source-select{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:38px;padding:9px 14px;background:white;color:#484848;border:1px solid #ddd;border-radius:24px;text-align:left;font-size:inherit}
+.filter-body .source-select{min-height:34px;padding:8px 11px;font-size:11px;border-color:#e5e5e5}
+.source-select.search-mode{width:26%;border-radius:0 6px 6px 0;background:#4a9296;color:white;border:0;font-size:12px}
+.choice-backdrop{position:absolute;inset:0;z-index:100;background:#0006;display:flex;align-items:flex-end}
+.choice-sheet{width:100%;max-height:70%;overflow-y:auto;background:#fafafa;border-radius:14px 14px 0 0;padding:9px 5px 24px;box-shadow:0 -2px 8px #0001}
+.choice-handle{width:32px;height:4px;border-radius:3px;background:#888;margin:0 auto 10px}
+.choice-sheet>button{display:block;width:100%;min-height:43px;border:0;border-bottom:1px solid #ddd;background:transparent;color:#484848;font-size:12px;padding:12px;text-align:center}
+.choice-sheet>button.choice-selected{background:#eee}
+.patient-shortcuts{position:sticky;bottom:12px;margin-left:auto;margin-right:16px;width:40px;display:flex;flex-direction:column;gap:7px;align-items:center;z-index:8}
+.patient-shortcuts>.icon-button{border-radius:50%;background:#888;color:white;width:34px;height:34px}
+.patient-shortcuts .floating-add{position:static;margin:0}
+.config details[open]>summary>.icon{transform:rotate(180deg)}
+.edit-account-screen{width:80%;margin:14px auto 50px}
+.edit-account-screen>.field{margin:0 0 14px}
+.edit-account-screen .info-card{margin:0;padding:14px;border-radius:12px;box-shadow:0 2px 3px #0004}
+.edit-account-screen .info-card dl{margin:0}
+.edit-account-screen .info-card dt,.edit-account-screen .info-card dd{font-size:11px;padding:13px 0}
+.account-admin-note{text-align:center;color:#ed6552;font-size:11px;margin:18px 0}
+.account-save{display:block;width:87.5%;margin:20px auto 0;border-radius:28px}
+.account-save:disabled{background:#9bd1d1;color:#d1ebeb}
+/* Match the additional Android references supplied on 3 December. */
+.modal[data-modal-type="generate"]{width:70%;border-radius:2px;max-width:none;padding:0;box-shadow:0 8px 16px #0004}
+.modal[data-modal-type="generate"] .modal-title{background:white;color:#303030;padding:20px 16px 10px;justify-content:flex-start}
+.modal[data-modal-type="generate"] .modal-title h2{font-size:14px;font-weight:400;text-align:left}
+.modal[data-modal-type="generate"] .modal-content{padding:12px 12px 8px}
+.modal[data-modal-type="generate"] .form-actions{margin:10px 0 0;gap:6px;justify-content:flex-end}
+.modal[data-modal-type="generate"] .app-button{background:transparent;color:#1688d4;border:0;border-radius:0;font-size:11px;letter-spacing:1px;min-height:32px;padding:8px 12px;font-weight:500}
+.modal[data-modal-type="highlights"]{width:90%;height:75%;max-height:85%;max-width:none;display:flex;flex-direction:column;border-radius:13px}
+.modal[data-modal-type="highlights"] .modal-title{padding:18px 12px 10px}
+.modal[data-modal-type="highlights"] .modal-title h2{font-size:18px;font-weight:400}
+.modal[data-modal-type="highlights"] .modal-content{padding:0 10px;flex:1;overflow:auto}
+.highlight-controls{display:flex;gap:12px;margin-bottom:8px}
+.highlight-controls>.search-input,.highlight-controls>.source-select{width:50%;min-width:0;font-size:11px;min-height:34px}
+.highlight-record{border:1px solid #ddd;border-radius:7px;display:grid;grid-template-columns:28% 1fr;gap:8px;padding:12px;margin-bottom:7px;min-height:95px}
+.highlight-record>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.highlight-record img{width:45px;height:45px;border-radius:50%;object-fit:cover}
+.highlight-record p{display:flex;gap:5px;align-items:flex-start;margin:0;font-size:10px;border-bottom:1px solid #ddd;height:22px}
+.patient-banner{background:#009395;color:white;display:grid;grid-template-columns:18% 36% 26% 20%;gap:0;align-items:center;padding:8px 2.5%}
+.patient-banner>img{width:95%;aspect-ratio:1;border:1px solid white;border-radius:50%;object-fit:cover}
+.patient-banner>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.patient-banner strong,.patient-banner em,.patient-banner span{font-size:clamp(14px,3.5cqw,28px)}
+.patient-banner small{font-size:clamp(9px,2cqw,16px)}
+.patient-banner>div:nth-child(3) strong,.patient-banner>div:nth-child(4) strong{font-size:clamp(12px,3.3cqw,26px)}
+.patient-profile-screen .profile-cards{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5cqw 0;padding:6cqw 3cqw}
+.patient-profile-screen .profile-cards>button{grid-column:span 5;width:76%;justify-self:center;min-width:0;height:16cqw;min-height:82px;padding:8px 2px;border:1px solid #ff5363;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:clamp(10px,2cqw,16px)}
+.patient-profile-screen .profile-cards>button:nth-child(n+9):nth-child(-n+13){grid-column:span 4;width:76%;height:13cqw}
+.patient-profile-screen .profile-cards .icon{color:#ff5363}
+.patient-profile-screen .information-accordions{margin:0}
+.patient-profile-screen .information-accordions summary{background:#009395;color:white;font-size:clamp(14px,2.7cqw,22px);font-weight:700;padding:10px 3%;border-bottom:3px solid white}
+.patient-profile-screen details[open]>summary>.icon{transform:rotate(180deg)}
+.patient-profile-screen .info-card{margin:7px 8px 18px;padding:14px;border-radius:12px;box-shadow:0 2px 3px #0005;background:white}
+.patient-profile-screen .info-card-title h3{font-size:16px}
+.patient-profile-screen .info-card-title .app-button{font-size:11px;min-height:34px;padding:9px 13px}
+.patient-profile-screen .info-card dl{margin-top:14px;grid-template-columns:35% 65%}
+.patient-profile-screen .info-card dt,.patient-profile-screen .info-card dd{font-size:10px;padding:10px 0;color:#484848}
+.activity-overview{background:#efefef;padding:0 6px 25px;min-height:100%}
+.activity-overview>.profile-header{display:flex;flex-direction:column;gap:5px;align-items:center;padding:6cqw 0}
+.activity-overview>.profile-header img{width:45px;height:45px}
+.activity-overview>.profile-header span{text-align:center}
+.activity-overview>.profile-header strong{font-size:12px}
+.activity-overview>.profile-header small{font-size:9px;margin-top:3px}
+.overview-intro{font-size:11px;line-height:1.5;margin:0 0 10px}
+.activity-overview .overview-action{display:flex;width:max-content;background:#ff5363;border-radius:7px;font-size:11px;min-height:33px;margin:7px 0;padding:9px 11px}
+.activity-overview .overview-section{margin:12px 0 0;padding:0;border:0}
+.activity-overview .overview-section h3{font-size:13px;margin:8px 0;display:flex;justify-content:space-between}
+.activity-overview .overview-section h3 span{font-size:11px;color:#888;font-weight:400}
+.preference-record{display:flex;align-items:center;justify-content:space-between;background:white;border:1px solid #ddd;border-radius:12px;min-height:24cqw;margin-bottom:6px;padding:12px;font-size:11px}
+.preference-record strong{font-weight:500}
+.preference-tag{font-size:9px;border-radius:15px;padding:5px 8px;font-weight:700;background:#eee}
+.preference-tag.tag-1{background:#cde7e8}.preference-tag.tag-2{background:#fce5ed}
+.weekly-schedule>.profile-header,.album-list-screen>.profile-header{display:flex;justify-content:center;padding:20px;gap:22px}
+.weekly-schedule>.profile-header img,.album-list-screen>.profile-header img{width:64px;height:64px}
+.weekly-schedule>.profile-header strong,.album-list-screen>.profile-header strong{font-size:13px}
+.weekly-schedule>.profile-header small,.album-list-screen>.profile-header small{font-size:10px;margin-top:8px}
+.weekly-toolbar{border-top:1px solid #ddd;border-bottom:1px solid #ddd;margin:0 3% 8px;display:flex;justify-content:flex-end}
+.weekly-scroll{overflow:auto;margin:0 4%;max-height:110cqw}
+.weekly-columns{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:3px}
+.weekly-columns h3{background:#009395;color:white;text-align:center;font-size:12px;padding:9px 4px;margin:0;white-space:nowrap}
+.weekly-activity{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;width:88%;margin:2px auto;background:#efefef;border:0;border-radius:5px;min-height:92px;padding:12px 6px;font-size:12px;color:#484848}
+.weekly-activity small{font-size:11px}.weekly-activity.upcoming{background:#cde7e8}
+.album-search{display:flex;gap:8px;padding:6px 10px}.album-search .search-input{flex:1}
+.album-list-screen .count-row{padding:0 24px 14px;border-bottom:1px solid #ddd;font-size:10px}
+.source-album-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;padding:14px 16px}
+.source-album-grid>button{background:#cde7e8;border:0;border-radius:5px;padding:12px 12px 14px;box-shadow:0 2px 3px #0003;text-align:left;min-width:0;color:#111}
+.album-cover{aspect-ratio:1.5;border:2px solid #77bfc1;background:#f2f2f2;display:grid;place-items:center;margin-bottom:14px}
+.album-cover img{width:42%;height:auto;object-fit:contain}
+.source-album-grid>button>span{font-size:14px}.source-album-grid small{font-size:10px}
+.activity-overview .overview-section{background:transparent;border-radius:0;overflow:visible}
+.activity-overview .overview-section h3{border-bottom:0;padding:0}
+.activity-overview .overview-section h3 span{background:transparent;padding:0}
+/* Doctor Note reference: read-only list, compact profile, teal record cards. */
+.doctor-note-screen>.profile-header{display:flex;justify-content:center;align-items:center;padding:20px 16px 24px;gap:24px}
+.doctor-note-screen>.profile-header img{width:clamp(45px,9cqw,70px);height:clamp(45px,9cqw,70px)}
+.doctor-note-screen>.profile-header strong{font-size:12px}
+.doctor-note-screen>.profile-header small{font-size:10px;margin-top:7px}
+.doctor-note-search{display:flex;gap:3px;align-items:center;padding:0 10px}
+.doctor-note-search .search-input{flex:1;min-width:0;height:34px;border-radius:6px 0 0 6px;font-size:11px}
+.doctor-note-search .search-input input{font-size:11px}
+.doctor-note-search>.icon-button{color:#009b9d;width:33px;height:34px;padding:0}
+.doctor-note-screen>.count-row{font-size:10px;gap:26px;margin:8px 0 0;padding:0 24px 12px;border-bottom:1px solid #e5e5e5}
+.doctor-note-screen>.count-row .chip{font-size:10px;padding:7px 9px;background:#009b9d}
+.doctor-note-row{padding:15px 10px;border-bottom:1px solid #e5e5e5}
+.doctor-note-row article{display:flex;align-items:center;gap:20px;background:#cce8e9;border-radius:5px;min-height:84px;padding:14px 12px}
+.doctor-note-row article>.icon{color:#009b9d}
+.doctor-note-row p{font-size:10px;line-height:1.5;margin:2px 0}
+.doctor-note-row b{font-weight:700}
+/* Evaluation fidelity: preserve the reference's irregular layout and icon scale.
+   Do not normalize these rows or apply a common icon size. */
+@font-face{font-family:FontAwesome5Free-Solid;src:url('/assets/FontAwesome5_Solid.ttf') format('truetype');font-weight:normal;font-style:normal}
+@font-face{font-family:MaterialIcons;src:url('/assets/MaterialIcons.ttf') format('truetype');font-weight:normal;font-style:normal}
+.original-profile-icon{display:inline-block;font-weight:normal;line-height:1;font-style:normal;flex-shrink:0}
+.patient-profile-screen .profile-cards{display:block;padding:3%;gap:0}
+.original-profile-row{display:flex;width:100%;align-items:stretch;flex-wrap:nowrap}
+.original-profile-row-2{flex-wrap:wrap}
+.patient-profile-screen .original-profile-row>button{flex:1;min-width:0;aspect-ratio:1.1;margin:3%;height:auto;padding:0;border:1px solid #ff5363;border-radius:12px;background:white;color:#484848;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:visible}
+.patient-profile-screen .original-profile-row>button>.icon,.patient-profile-screen .original-profile-row>button>.original-profile-icon{font-size:6.35cqw!important;color:#ff5363}
+.patient-profile-screen .original-profile-row>button>span:last-child:not(.icon):not(.original-profile-icon){margin-top:1.6cqw;font-size:2.15cqw;line-height:1.5;font-weight:400;white-space:normal;overflow-wrap:normal;text-align:center}
+.patient-profile-screen .original-profile-row-0>button>.icon,.patient-profile-screen .original-profile-row-0>button>.original-profile-icon,.patient-profile-screen .original-profile-row-1>button:nth-child(-n+2)>.icon,.patient-profile-screen .original-profile-row-1>button:nth-child(-n+2)>.original-profile-icon{font-size:2.6cqw!important}
+.patient-profile-screen .original-profile-row-2>button{margin:3%;min-width:0}
+.patient-profile-screen .original-profile-row-3>button{flex:0 0 18.6%;margin:3%}
+.patient-profile-screen .information-accordions summary{padding:1.1cqw 3%;font-size:2.8cqw;line-height:1.2;border-bottom:4px solid white;min-height:0}
+.patient-profile-screen .information-accordions summary .icon{font-size:4cqw!important}
+.patient-profile-screen .info-card{padding:2cqw;margin:1cqw 1.2cqw 2.7cqw}
+.patient-profile-screen .info-card-title h3{font-size:2.2cqw}
+.patient-profile-screen .info-card-title .app-button{min-height:0;font-size:1.6cqw;padding:1.5cqw 2cqw}
+.patient-profile-screen .info-card dt,.patient-profile-screen .info-card dd{font-size:1.4cqw;padding:1.4cqw 0;line-height:1.3}
+.patient-banner{padding:1.2cqw 2.5%;grid-template-columns:19.5% 36.5% 26% 18%;column-gap:0;overflow:visible}
+.patient-banner strong,.patient-banner em,.patient-banner span{font-size:3.65cqw;line-height:1.2;white-space:nowrap}
+.patient-banner small{font-size:2.1cqw;white-space:nowrap}
+.patient-banner>div:nth-child(3) strong,.patient-banner>div:nth-child(4) strong{font-size:3.65cqw;white-space:nowrap}
+/* The narrow columns and cramped copy are intentional reference defects. */
+.weekly-columns{grid-template-columns:repeat(5,20cqw);gap:0}
+.weekly-columns h3{font-size:1.85cqw;padding:1cqw .6cqw}
+.weekly-activity{min-height:0;height:12.3cqw;width:88%;padding:1.5cqw .8cqw;gap:1.1cqw;font-size:1.85cqw;line-height:1.2}
+.weekly-activity small{font-size:1.65cqw;white-space:nowrap}
+.weekly-scroll{max-height:110cqw}
+.preference-record{height:24cqw;min-height:24cqw;padding:1.6cqw;font-size:1.55cqw}
+.preference-tag{font-size:1.2cqw;padding:.6cqw 1cqw}
+.activity-overview>.profile-header{padding:7cqw 0 6cqw}
+.activity-overview>.profile-header img{width:6cqw;height:6cqw}
+.activity-overview .overview-action{font-size:1.45cqw;padding:1.3cqw 1.5cqw;min-height:0}
+.overview-intro{font-size:1.55cqw}
+.doctor-note-screen>.profile-header{padding:2.5cqw 2.5cqw 3.6cqw;gap:3.7cqw}
+.doctor-note-screen>.profile-header img{width:8.5cqw;height:8.5cqw}
+.doctor-note-screen>.profile-header strong{font-size:1.7cqw}.doctor-note-screen>.profile-header small{font-size:1.4cqw;margin-top:1cqw}
+.doctor-note-row{padding:2cqw 1.4cqw}
+.doctor-note-row article{min-height:0;height:11.1cqw;padding:1.8cqw;gap:3cqw}
+.doctor-note-row article>.original-profile-icon{font-size:4.5cqw;color:#009b9d}
+.doctor-note-row p{font-size:1.35cqw;margin:.3cqw 0;line-height:1.5}
