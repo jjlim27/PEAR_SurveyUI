@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, createContext, useContext } from 'r
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
 import glyphs from './icons.json';
-import { ROLES, permissions, PATIENTS, TABS, CARDS, INFORMATION, PERSONAL_FIELDS, FORMS, COLLECTIONS, FILTERS, ADD_PATIENT_FIELDS, GUARDIAN_FIELDS, MEDICATIONS, ACTIVITY_TYPES, scheduleFor } from './model';
+import { ROLES, permissions, PATIENTS, TABS, CARDS, INFORMATION, PERSONAL_FIELDS, FORMS, COLLECTIONS, FILTERS, ADD_PATIENT_FIELDS, GUARDIAN_FIELDS, MEDICATIONS, ACTIVITY_TYPES, scheduleFor, TITLES, RECORDS, ROUTINE, PREFERENCE_GROUPS, HISTORY } from './model';
 
 const AppContext = createContext(null);
 const useApp = () => useContext(AppContext);
@@ -179,7 +179,7 @@ function DateNavigation({ date, setDate }) {
   const displayDate = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(date + 'T12:00:00')).replace(/ /g, '-').toUpperCase();
   return <div className="date-nav"><IconButton name="chevron-left" label="Previous date" onClick={() => change(-1)} /><label className="date-display"><span>{displayDate}</span><input aria-label="Schedule date" type="date" value={date} onChange={(e) => setDate(e.target.value)} /></label><IconButton name="chevron-right" label="Next date" onClick={() => change(1)} /></div>;
 }
-function FavouriteToggle({ only, setOnly }) { return <button className={`favourites ${only ? 'enabled' : ''}`} type="button" onClick={() => setOnly(!only)} aria-pressed={only}>★ ★ Favourites only</button>; }
+function FavouriteToggle({ only, setOnly, pill = false }) { return <button className={`favourites ${pill ? 'favourites-pill' : ''} ${only ? 'enabled' : ''}`} type="button" onClick={() => setOnly(!only)} aria-pressed={only}>★ Favourites only</button>; }
 function Dashboard({ individual = false }) {
   const { patient, setPatient, go, show, favourites, filters } = useApp();
   const [view, setView] = useState('My Patients'), [query, setQuery] = useState(''), [only, setOnly] = useState(false), [date, setDate] = useState('2026-12-02');
@@ -198,10 +198,11 @@ function Dashboard({ individual = false }) {
   </>;
 }
 function Patients() {
-  const { favourites, setFavourites, go, setPatient, filters } = useApp();
+  const { favourites, setFavourites, go, setPatient, filters, access } = useApp();
   const [view, setView] = useState('My Patients'), [query, setQuery] = useState(''), [only, setOnly] = useState(false);
   const entries = PATIENTS.filter((p, i) => (view !== 'My Patients' || i < 8) && p.name.toLowerCase().includes(query.toLowerCase()) && (!only || favourites.includes(p.id)) && !(filters.context === 'patients' && filters['Patient Status'] === 'Inactive'));
-  return <><PatientViews value={view} setValue={setView} /><SearchBar query={query} onQuery={setQuery} context="patients" count={entries.length} /><FavouriteToggle only={only} setOnly={setOnly} />
+  return <><PatientViews value={view} setValue={setView} /><SearchBar query={query} onQuery={setQuery} context="patients" count={entries.length} />
+    <div className="patient-actions">{access.todayMedication && <button type="button" className="link-chip" onClick={() => go("Today's Medication")}>Today’s Medication</button>}{access.centreTools && <><button type="button" className="link-chip" onClick={() => go('Activity-wide Ad Hoc Preview')}>Activity-wide Ad Hoc Preview</button><button type="button" className="link-chip" onClick={() => go('Centre medication courses')}>Centre medication courses</button></>}<FavouriteToggle pill only={only} setOnly={setOnly} /></div>
     {entries.length ? <div className="patient-list">{entries.map((p) => <div className="patient-row" key={p.id}><button type="button" className="patient-person" onClick={() => { setPatient(p); go('Patient Profile'); }}><img src={asset(p.photo || 'placeholder.png')} alt="" /><span><strong>{p.name.toUpperCase()}</strong><small>{p.preferred}</small></span></button><button type="button" aria-label={`Favourite ${p.name}`} aria-pressed={favourites.includes(p.id)} className="icon-button favourite-star" onClick={() => setFavourites(favourites.includes(p.id) ? favourites.filter((id) => id !== p.id) : [...favourites, p.id])}><Icon name={favourites.includes(p.id) ? 'star' : 'star-outline'} /></button></div>)}</div> : <Empty>No patients found</Empty>}
     <div className="patient-shortcuts"><IconButton name="chevron-up" label="Scroll to top" onClick={() => document.querySelector('.screen-content')?.scrollTo({ top: 0, behavior: 'smooth' })} /><button className="floating-add" type="button" aria-label="Add Patient" onClick={() => go('Add Patient')}><Icon name="account-plus" /></button></div>
   </>;
@@ -219,7 +220,8 @@ function patientInfoRows(name, p) {
 function WeeklySchedule() {
   const {go,show}=useApp();
   const days=['Mon, 30/11/2026','Tues, 01/12/2026','Wed, 02/12/2026','Thurs, 03/12/2026','Fri, 04/12/2026'];
-  return <div className="weekly-schedule"><ProfileHeader onClick={()=>go('Patient Profile')}/><div className="weekly-toolbar"><IconButton name="filter-variant" label="Filter schedule" onClick={()=>show({type:'filter',context:'schedule'})}/></div><div className="weekly-scroll"><div className="weekly-columns">{days.map((day,d)=><section key={day}><h3>{day}</h3>{scheduleFor(d,'2026-12-02').map((a,i)=><button className={'weekly-activity '+(d>2?'upcoming':'')} type="button" key={i} onClick={()=>show({title:a.title,message:a.start+'–'+a.end})}><strong>{a.title}</strong><small>{a.start}–{a.end}</small></button>)}</section>)}</div></div></div>;
+  const [week,setWeek]=useState('this');
+  return <div className="weekly-schedule"><p className="week-saved">Saved week starting 2026-11-30</p><div className="week-buttons"><button type="button" className={week==='prev'?'active':''} onClick={()=>setWeek('prev')}>PREVIOUS WEEK</button><button type="button" className={week==='this'?'active':''} onClick={()=>setWeek('this')}>THIS WEEK</button></div><ProfileHeader onClick={()=>go('Patient Profile')}/><div className="weekly-toolbar"><IconButton name="filter-variant" label="Filter schedule" onClick={()=>show({type:'filter',context:'schedule'})}/></div><div className="weekly-scroll"><div className="weekly-columns">{days.map((day,d)=><section key={day}><h3>{day}</h3>{scheduleFor(d,'2026-12-02').map((a,i)=><button className={'weekly-activity '+(d>2?'upcoming':'')} type="button" key={i} onClick={()=>show({title:a.title,message:a.start+'–'+a.end})}><strong>{a.title}</strong><small>{a.start}–{a.end}</small></button>)}</section>)}</div></div></div>;
 }
 function AlbumList() {
  const {go,show}=useApp(); const [query,setQuery]=useState('');
@@ -234,8 +236,8 @@ function OriginalProfileIcon({label,name}) {
 }
 function PatientProfile() {
   const { go, access, show, patient } = useApp();
-  return <div className="patient-profile-screen"><div className="patient-banner"><img src={asset(patient.photo || 'placeholder.png')} alt="" /><div><strong>{patient.preferred}</strong><em>FEMALE</em><span>Not to tell</span></div><div><small>NRIC NO.</small><strong>*****000A</strong><small>DATE OF BIRTH</small><strong>03-NOV-1960</strong></div><div><small>AGE</small><strong>66</strong><small>Mobile Number</small><strong>81234567</strong></div></div><div className="profile-cards">{[CARDS.slice(0,4),CARDS.slice(4,8),CARDS.slice(8,13),CARDS.slice(13)].map((row,rowIndex)=><div className={'original-profile-row original-profile-row-'+rowIndex} key={rowIndex}>{row.filter(([, , permission]) => !permission || access[permission]).map(([label, icon]) => <button type="button" data-card={label} key={label} onClick={() => go(label)}><OriginalProfileIcon label={label} name={icon}/><span>{label}</span></button>)}</div>)}</div>
-    <div className="information-accordions">{Object.entries(INFORMATION).map(([name, fields]) => <details key={name}><summary>{name}<Icon name="chevron-down" /></summary><div className="info-card"><div className="info-card-title"><h3>{name}</h3><Button onClick={() => go('Edit ' + name)}>EDIT</Button></div><dl>{patientInfoRows(name, patient).map(([label, value]) => <React.Fragment key={label}><dt>{label}</dt><dd>{value}</dd></React.Fragment>)}</dl></div></details>)}</div>
+  return <div className="patient-profile-screen"><div className="patient-banner"><img src={asset(patient.photo || 'placeholder.png')} alt="" /><div><strong>{patient.preferred}</strong><em>FEMALE</em><span>Not to tell</span></div><div><small>NRIC NO.</small><strong>*****000A</strong><small>DATE OF BIRTH</small><strong>03-NOV-1960</strong></div><div><small>AGE</small><strong>66</strong><small>Mobile Number</small><strong>81234567</strong></div></div><div className="profile-grid">{CARDS.filter(([, , permission]) => !permission || access[permission]).map(([label, icon]) => <button type="button" data-card={label} key={label} onClick={() => go(label)}><OriginalProfileIcon label={label} name={icon}/><span>{label}</span></button>)}</div>
+    <div className="information-accordions">{Object.entries(INFORMATION).map(([name, fields]) => <details key={name}><summary>{name}<Icon name="chevron-down" /></summary><div className="info-card"><div className="info-card-title"><h3>{name}</h3>{(name !== 'Social History' || access.socialEdit) && <Button onClick={() => go('Edit ' + name)}>EDIT</Button>}</div><dl>{patientInfoRows(name, patient).map(([label, value]) => <React.Fragment key={label}><dt>{label}</dt><dd>{value}</dd></React.Fragment>)}</dl></div></details>)}</div>
   </div>;
 }
 function Medication() {
@@ -267,6 +269,45 @@ function DoctorNotes() {
   </div>;
 }
 
+function RecordScreen({ name }) {
+  const { go, show } = useApp();
+  const spec = RECORDS[name];
+  const [query, setQuery] = useState(''), [table, setTable] = useState(false);
+  const rows = spec.rows.filter((r) => r.some(([, v]) => v.toLowerCase().includes(query.toLowerCase())));
+  const addLabel = name === 'Prescriptions' ? 'PRESCRIPTION' : name === 'Mobility Aids' ? 'MOBILITY AID' : name === 'Holiday' ? 'HOLIDAY' : name.toUpperCase();
+  return <div className="doctor-note-screen record-screen"><ProfileHeader onClick={() => go('Patient Profile')} />
+    <div className="doctor-note-search"><label className="search-input"><Icon name="magnify" size={15} /><input aria-label={spec.search} placeholder={spec.search} value={query} onChange={(e) => setQuery(e.target.value)} /></label><IconButton name="filter-variant" label={`Sort and filter ${name}`} onClick={() => show({ type: 'filter', context: name })} />{name !== 'Holiday' && <IconButton name={table ? 'view-list' : 'table'} label={table ? 'Show list view' : 'Show table view'} onClick={() => setTable(!table)} />}</div>
+    <div className="count-row">No. of {spec.count}: {rows.length}<span className="chip active">Sort by: {name === 'Holiday' ? 'Country' : 'Date'} ↓</span></div>
+    {!rows.length ? <Empty>{name === 'Holiday' ? 'No holidays found' : `No ${name.toLowerCase()} found`}</Empty>
+      : table ? <Table headers={spec.rows[0].map(([k]) => k)}>{rows.map((r, i) => <tr key={i}>{r.map(([k, v]) => <td key={k}>{v}</td>)}</tr>)}</Table>
+      : <div className="doctor-note-list">{rows.map((r, i) => <div className="doctor-note-row record-row" key={i}><article><Icon name={spec.icon} size={30} /><div>{r.map(([k, v]) => <p key={k}><b>{k}:</b> {v}</p>)}</div>{spec.actions.length > 0 && <span className="record-actions">{spec.actions.map((a) => <button type="button" key={a} className={a === 'Delete' ? 'danger' : ''} onClick={() => a === 'Delete' ? show({ type: 'delete' }) : show({ type: 'form', collection: name, title: `EDIT ${addLabel}` })}>{a}</button>)}</span>}</article></div>)}</div>}
+    {FORMS[name] && <div className="bottom-action"><Button onClick={() => show({ type: 'form', collection: name, title: `ADD ${addLabel}` })}><Icon name="plus" size={18} /> ADD {addLabel}</Button></div>}
+  </div>;
+}
+function Routine() {
+  const { go } = useApp();
+  return <div className="routine-screen"><ProfileHeader onClick={() => go('Patient Profile')} /><table className="routine-table"><thead><tr>{['Activity', 'Days', 'Start', 'End'].map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{ROUTINE.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody></table><p className="routine-note">Note: To include extra patient routine information, please contact system administrator.</p></div>;
+}
+function PatientHistory() {
+  const { patient } = useApp();
+  return <div className="history-screen"><h3>{patient.name.toUpperCase()}</h3><p className="history-sub">Changes made to this patient's records, newest first.</p><p className="history-sub">Page 1 of 3 · 10 records</p>{HISTORY.map((h, i) => <div className="history-row" key={i}><p>{h} for patient {patient.preferred}</p><small>Recorded 2026-12-0{(i % 6) + 1} 1{i % 10}:2{i % 6}</small><small>By: staff</small></div>)}</div>;
+}
+function CentrePage({ name }) {
+  const { patient } = useApp();
+  if (name === "Today's Medication") return <div className="centre-page"><div className="centre-top"><span>Singapore date 2026-12-07</span><span className="chip">All patients</span></div><p className="centre-hint">Medication is grouped by time. Tap a medication to log administration.</p><div className="centre-search"><input aria-label="Search patient or medication" placeholder="Search patient or medication" /><button type="button" className="app-button">Refresh list</button></div><p className="centre-empty">No medication doses are scheduled for today.</p></div>;
+  if (name === 'Activity-wide Ad Hoc Preview') return <div className="centre-page"><h3>Patients scheduled for an activity</h3><p className="centre-hint">Choose a day and an activity to see which patients are scheduled. Use this before making an ad hoc change.</p><div className="centre-chips"><span className="chip active">Today (2026-12-07)</span><span className="chip">Tomorrow (2026-12-08)</span></div><button type="button" className="app-button centre-load">Refresh activity schedule</button><p className="centre-label">Scheduled activity</p><input className="centre-input" aria-label="Search activity" placeholder="Search activity" /><p className="centre-banner">Activity-wide changes are not available yet. This preview only lists the patients for each activity.</p></div>;
+  return <div className="centre-page"><h3>Centre medication courses</h3><p className="centre-hint">Medication courses are shown here. Administration, paused and ended courses are listed per patient.</p><div className="centre-chips"><span className="chip active">Active</span><span className="chip">All Patients</span></div><p className="centre-label">Find a patient by name</p><div className="centre-search"><input aria-label="Search patients" placeholder="Patient name" /><button type="button" className="app-button">Search patients</button></div>{PATIENTS.slice(0, 8).map((p) => <div className="course-row" key={p.id}>{p.name.toUpperCase()}</div>)}<div className="centre-pager"><button type="button" className="app-button" disabled>Previous</button><span>Page 1 of 1</span><button type="button" className="app-button" disabled>Next</button></div></div>;
+}
+function ActivityPreferenceOld() {
+  const { go, show, access } = useApp();
+  const [query, setQuery] = useState('');
+  const total = PREFERENCE_GROUPS.reduce((n, g) => n + g[2].length, 0);
+  return <div className="preference-old"><ProfileHeader onClick={() => go('Patient Profile')} /><div className="doctor-note-search"><label className="search-input"><Icon name="magnify" size={15} /><input aria-label="Search by Activity Name" placeholder="Search by Activity Name" value={query} onChange={(e) => setQuery(e.target.value)} /></label><IconButton name="filter-variant" label="Sort and filter preferences" onClick={() => show({ type: 'filter', context: 'Activity Preference' })} /></div>
+    <div className="count-row">No. of activity: {total}<span className="chip active">Sort by: Preference ↓</span></div>
+    {PREFERENCE_GROUPS.map(([title, kind, items]) => { const shown = items.filter((a) => a.toLowerCase().includes(query.toLowerCase())); return <section className="pref-group" key={title}><h3>{title} ({shown.length})</h3><div>{shown.map((a) => <span key={a} className={`pref-chip pref-${kind}`}>{a}</span>)}</div></section>; })}
+    {access.preferences && <div className="bottom-action"><Button onClick={() => show({ type: 'preferences' })}><Icon name="pencil" size={18} />EDIT ACTIVITY PREFERENCE</Button></div>}
+  </div>;
+}
 function Collection({ name }) {
   const { go, show, notice } = useApp();
   const [query, setQuery] = useState(''), [table, setTable] = useState(false);
@@ -280,11 +321,12 @@ function Collection({ name }) {
   </>;
 }
 function InformationScreen({ name }) {
-  const { go, patient } = useApp();
-  return <div className="info-card"><div className="info-card-title"><h3>{name}</h3><Button onClick={() => go('Edit ' + name)}>EDIT</Button></div><dl>{patientInfoRows(name, patient).map(([label,value]) => <React.Fragment key={label}><dt>{label}</dt><dd>{value}</dd></React.Fragment>)}</dl></div>;
+  const { go, patient, access } = useApp();
+  return <div className="info-card"><div className="info-card-title"><h3>{name}</h3>{(name !== 'Social History' || access.socialEdit) && <Button onClick={() => go('Edit ' + name)}>EDIT</Button>}</div><dl>{patientInfoRows(name, patient).map(([label,value]) => <React.Fragment key={label}><dt>{label}</dt><dd>{value}</dd></React.Fragment>)}</dl></div>;
 }
 function EditInformation({ name }) {
-  const { back, notice } = useApp();
+  const { back, notice, access } = useApp();
+  if (name === 'Guardian(s) Information' && !access.guardianEdit) return <p className="guardian-locked">Guardian editing is available to caregivers and supervisors.</p>;
   return <FormFields fields={INFORMATION[name] || []} submit="SAVE" onCancel={back} onSubmit={() => { back(); notice('Prototype only — no data was submitted or saved.'); }} />;
 }
 function PhotoPicker({ value, onChange, text = 'Upload a Profile Picture' }) {
@@ -314,12 +356,13 @@ function AccountPhoto() {
 function ActivityOverview() {
   const { go, show, access } = useApp();
   const activities = Array.from({ length:25 }, (_,i) => ['Vital Check AM','tablet game','tee break','Simple exercise PM','Music Listening'][i%5]);
-  return <div className="activity-overview"><ProfileHeader onClick={() => go('Patient Profile')} />
-    <p className="overview-intro">Condensed view of preferences, doctor recommendations, and exclusions (aligned with web patient activity tabs). Caregivers can update preferences; supervisors can add dated exclusions. Recommendations stay read-only on mobile.</p>
-    <Button className="overview-action" onClick={() => show({ title:'Current-week ad hoc changes', message:'No ad hoc changes this week.' })}>Current-week ad hoc changes</Button>
-    {access.managePreferences && <Button className="overview-action" onClick={() => go('Activity Preference')}><Icon name="pencil" size={16} />Manage Preferences</Button>}
-    {access.config && <Button className="overview-action" onClick={() => show({type:'form',title:'Activity Exclusion',fields:['Activity|select|Vital Check AM,Music Listening','Start Date|date','End Date|date']})}><Icon name="plus" size={16} />Add Exclusion</Button>}
-    <section className="overview-section"><h3>Preferences<span>25</span></h3>{activities.map((name,i) => <div className="preference-record" key={i}><strong>{name}</strong><span className={'preference-tag tag-'+i%3}>{['Neutral','Like','Dislike'][i%3]}</span></div>)}</section>
+  const { patient } = useApp();
+  return <div className="activity-overview overview-old"><button type="button" className="overview-person" onClick={() => go('Patient Profile')}><img src={asset(patient.photo || 'placeholder.png')} alt="" /><span><strong>{patient.preferred}</strong><small>{patient.name.toUpperCase()}</small></span></button>
+    <p className="overview-intro">Activity preferences, doctor recommendations and exclusions for this patient. Caregivers can update preferences. Supervisors can also add exclusions.</p>
+    <div className="overview-actions"><button type="button" onClick={() => show({ title:'Current-week ad hoc changes', message:'No ad hoc changes this week.' })}>Current-week ad hoc changes</button>
+    {access.managePreferences && <button type="button" onClick={() => go('Activity Preference')}><Icon name="pencil" size={13} /> Manage Preferences</button>}
+    {access.config && <button type="button" onClick={() => show({type:'form',title:'Activity Exclusion',fields:['Activity|select|Vital Check AM,Music Listening','Start Date|date','End Date|date']})}><Icon name="plus" size={13} /> Add Exclusion</button>}</div>
+    <section className="overview-section"><h3>Preferences<span>25</span></h3><input className="overview-search" aria-label="Search activity name" placeholder="Search activity name" /><div className="overview-chips"><span className="chip active">Sort: Liked / recommended first</span><span className="chip active">Show: All activities</span></div>{activities.map((name,i) => <div className="preference-record" key={i}><span><strong>{name}</strong><small>No doctor recommendation</small></span><span className={'preference-tag tag-'+i%3}>{['Neutral','Like','Dislike'][i%3]}</span></div>)}</section>
     {['Doctor Recommendations','Exclusions'].map(name => <section className="overview-section" key={name}><h3>{name}<span>0</span></h3><p>No records found</p></section>)}
   </div>;
 }
@@ -375,7 +418,10 @@ function AccountInformation() {
   return <div className="personal-information-screen"><div className="personal-information-photo"><button type="button" aria-label="Edit Profile Photo" onClick={() => go('Edit Profile Photo')}><img src={accountPhoto || asset('placeholder.png')} alt="Profile" /></button><button type="button" className="photo-camera-badge" aria-label="Change profile photo" onClick={() => go('Edit Profile Photo')}><Icon name="image" size={16} /></button></div><div className="info-card"><div className="info-card-title"><h3>Personal Information</h3><Button onClick={() => go('Edit Personal Information')}>EDIT</Button></div><dl>{fields.map((name) => <React.Fragment key={name}><dt>{name}</dt><dd>{name === 'Role' ? role : name === 'Preferred Name' ? 'ALEX' : '—'}</dd></React.Fragment>)}</dl></div></div>;
 }
 function Notifications() {
-  return <div className="notifications-unavailable"><p>Oops! Notification screen is still in progress.</p></div>;
+  const [tab, setTab] = useState('Unread');
+  return <div className="notifications-old"><div className="notif-tabs" role="tablist">{['Unread', 'Read', 'Accept', 'Reject'].map((t) => <button type="button" role="tab" key={t} aria-selected={tab === t} className={tab === t ? 'selected' : ''} onClick={() => setTab(t)}>{t}</button>)}</div>
+    <p className="notif-error"><Icon name="alert" size={14} />This information could not be loaded. Please try again.</p>
+    <button type="button" className="app-button notif-retry">TRY AGAIN</button></div>;
 }
 function Content({ screen }) {
   const { go, back, show, notice, access } = useApp();
@@ -388,9 +434,13 @@ function Content({ screen }) {
   if (screen === 'Medication') return <Medication />;
   if (screen === "Doctor's Note") return <DoctorNotes />;
   if (screen === 'Activity Overview') return <ActivityOverview />;
-  if (screen === 'Activity Preference') return <ActivityPreferences />;
+  if (screen === 'Activity Preference') return <ActivityPreferenceOld />;
+  if (screen === 'Activity Routine' && access.routine) return <Routine />;
+  if (screen === 'History') return <PatientHistory />;
+  if (RECORDS[screen]) return <RecordScreen name={screen} />;
+  if (["Today's Medication", 'Activity-wide Ad Hoc Preview', 'Centre medication courses'].includes(screen)) return <CentrePage name={screen} />;
   if (screen === 'Schedule') return <WeeklySchedule />;
-  if (screen === 'Photo Album' || screen === 'Holiday') return <Photos holiday={screen === 'Holiday'} />;
+  if (screen === 'Photo Album') return <Photos />;
   if (screen === 'Album Photos' || screen === 'Holiday Photos') return <PhotoGrid />;
   if (screen === 'View Photo') return <div className="photo-view"><img src={asset('album_placeholder.png')} alt="Album cover" /></div>;
   if (screen === 'config') return <Config />;
@@ -428,7 +478,7 @@ function App() {
     const key = (e) => { if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); back(); } };
     window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key);
   }, [stack, modal]);
-  const title = ({ dashboard: 'Patient Schedules', patients: 'Patients', notifications: 'Notifications', account: 'Account', config: '', "Doctor's Note": 'Doctor Note' })[screen] ?? screen;
+  const title = ({ dashboard: 'Patient Schedules', patients: 'Patients', notifications: 'Notifications', account: 'Account', config: '', ...TITLES })[screen] ?? screen;
   const context = { accountPhoto, setAccountPhoto, role, access, patient, setPatient, go, back, show: setModal, notice: setToast, setLoggedIn, favourites, setFavourites, filters, setFilters };
   return <AppContext.Provider value={context}><main className="website"><header className="website-header"><h1>PEAR Mobile Application</h1><p>Interactive UI Evaluation Prototype</p><label className="role-select">Explore as<select aria-label="Application role" value={role} onChange={(e) => changeRole(e.target.value)}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select></label></header>
     <div className="tablet" aria-label="PEAR portrait tablet simulator"><div className="tablet-camera" /><div className="device-screen">

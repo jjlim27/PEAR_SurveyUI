@@ -48,7 +48,7 @@ Deployment requires access to your Vercel account. No public deployment was crea
 
 ## Explore
 
-- Select a role above the tablet. The verified mobile-facing roles are Supervisor, Guardian, Doctor, Caregiver, and Nurse.
+- Select a role above the tablet. Only the roles with mobile access are offered: Supervisor, Doctor, and Caregiver. The same three roles appear in the Reset Password role dropdown.
 - Click Login with blank fields. There is no credential check.
 - Use the five original bottom tabs: Dashboard, Notifications, Patients, Config, and Account.
 - Ten fictional patients, full-day activity timetables, five fictional prescriptions, and fictional album/holiday names populate the UI. My Patients shows eight patients; All Patients shows ten. These fixtures are unrelated to the people or records in the reference screenshots.
@@ -82,11 +82,11 @@ The hosting platform naturally receives page and static-asset requests. It recei
 
 This is a web-compatible recreation, not the original Expo runtime and not a screenshot slideshow. Browser inputs, select lists, date/time pickers, font rendering, and pointer interactions may differ from Android. Main patient collections use empty states, so record-specific gestures and backend-populated menus cannot be fully reproduced. The original camera/upload APIs are omitted. Add Patient and Edit Profile Photo support choosing a local image with a browser file picker; it is displayed using an in-memory object URL and never uploaded. Stock portraits are bundled locally (see PHOTO_CREDITS.md). Date/filter selections demonstrate UI state, not clinical or scheduling rules. Fictional timetables are populated for every browsable date.
 
-No Admin or Game Therapist role is invented: they are not offered by the current mobile login/reset screens. No separate medication-history screen was found in the current mobile route map; the original medication rows/table and date filters are provided instead. Doctor's Note remains read-only, matching its screen. Notifications are temporarily unavailable and display: Oops! Notification screen is still in progress. Notification cards and actions are disabled.
+Admin, Guardian and Game Therapist are not offered because they have no mobile access. No separate medication-history screen was found in the current mobile route map; the original medication rows/table and date filters are provided instead. Doctor's Note remains read-only, matching its screen. Notifications show the original Unread, Read, Accept and Reject tabs with the app's load-error state and a TRY AGAIN button.
 
 ## Verification status
 
-The production bundle was successfully built. An initial automated pass completed 259 checks covering navigation, all five roles, dialogs, forms, and absence of network/storage calls. You subsequently requested no further navigation testing, so testing and browser preview work were stopped. Later refinements, including the screenshot-based layout corrections, fictional data, and role-to-login reset, were compiled but were not rerun through that navigation suite or visually verified in a browser.
+The production bundle was successfully built. An initial automated pass completed 259 checks covering navigation, all roles, dialogs, forms, and absence of network/storage calls. You subsequently requested no further navigation testing, so testing and browser preview work were stopped. Later refinements, including the screenshot-based layout corrections, fictional data, and role-to-login reset, were compiled but were not rerun through that navigation suite or visually verified in a browser.
 
 No navigation suite is included in this revision, following your request to skip navigation testing. The current revision was compiled successfully.
 
@@ -95,3 +95,7 @@ No navigation suite is included in this revision, following your request to skip
 Medication table view: Patients → select a patient → Medication → grid icon beside Filter. The same grid control switches between the existing list and table layouts.
 
 See SCREENSHOT_AUDIT.md for the latest reference/source review, corrected mismatches and remaining visual verification limits. Dropdown choices use tablet bottom sheets; date/time and file selection still use browser controls.
+
+## Alignment with the old app
+
+The screens were re-aligned against captures of the original PEAR tablet app: login card proportions, patient list actions (Today's Medication, Ad Hoc Preview, Centre medication courses, Favourites only), the four-per-row profile grid including History, record pages (Allergy, Vital, Prescriptions, Mobility Aids, Problem Log, Medical History, Holiday), Routine, Preference, Activity Overview, Patient history, Schedule week buttons and Notifications. Role-gated items follow the original permissions: Doctor's Note for Supervisor and Doctor; Activity Routine for Supervisor and Caregiver; Activity Overview for Supervisor and Caregiver; Activity Preference editing, centre tools and Social History editing for Supervisor; guardian editing for Supervisor and Caregiver.

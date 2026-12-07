@@ -351,3 +351,119 @@ td{text-align:left;vertical-align:top;padding:12px;min-width:150px;height:72px;f
 .doctor-note-row article{min-height:0;height:11.1cqw;padding:1.8cqw;gap:3cqw}
 .doctor-note-row article>.original-profile-icon{font-size:4.5cqw;color:#009b9d}
 .doctor-note-row p{font-size:1.35cqw;margin:.3cqw 0;line-height:1.5}
+
+/* ---- Alignment with the old app's screens (measured on an 800px-wide capture: 1cqw = 8px) ---- */
+/* Login: narrower card, smaller fields, as in the old app */
+.login{padding:0}
+.login .login-card{width:52.5cqw;max-width:52.5cqw;padding:5.5cqw 3.75cqw 4.5cqw;border-radius:2cqw}
+.login .pear-logo{height:13.5cqw;width:9.5cqw}
+.login .login-card h2{font-size:3.5cqw;margin:1cqw 0 3.6cqw}
+.login .login-input{height:4.5cqw;margin-bottom:2.6cqw;padding:0 1.6cqw}
+.login .login-input input{font-size:1.35cqw;padding:0 1cqw}
+.login .login-input .icon{font-size:1.6cqw!important}
+.login .login-submit{min-height:4.5cqw;padding:0;margin:.6cqw 0 2.4cqw;font-size:1.6cqw}
+.login .login-card .forgot{font-size:1.25cqw}
+/* Dashboard favourites bar: single star */
+.favourites{color:#009395}
+/* Patients: link chips + favourites pill on one row */
+.patient-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75cqw;padding:0 1.9cqw 2cqw}
+.link-chip{background:#009395;color:#fff;border:0;border-radius:.5cqw;font-size:1.15cqw;font-weight:700;padding:1cqw 1.1cqw;cursor:pointer}
+.favourites.favourites-pill{width:auto;margin:0;border:1px solid #009395;border-radius:4cqw;color:#009395;background:#fff;font-size:1.15cqw;padding:.9cqw 1.4cqw;min-height:0}
+.favourites.favourites-pill.enabled{background:#e6f4f4}
+.patient-list .patient-person img{width:7.5cqw;height:7.5cqw}
+.patient-list .patient-person{gap:1.2cqw}
+.patient-list .patient-person strong{font-size:1.75cqw}
+.patient-list .patient-person small{font-size:1.3cqw;margin-top:.8cqw}
+.patient-list .patient-row{padding:3cqw 5cqw 3cqw 5cqw;margin:0}
+.patient-list .favourite-star .icon{font-size:1.9cqw!important}
+/* Patient profile: one flowing grid, four per row, every icon the same small size */
+.patient-profile-screen .profile-grid{display:grid;grid-template-columns:repeat(4,23.5cqw);row-gap:5.6cqw;padding:5cqw 3cqw 7cqw}
+.profile-grid>button{justify-self:center;width:17.75cqw;height:15cqw;border:1px solid #ff5363;border-radius:1.5cqw;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;padding:0;color:#484848;cursor:pointer}
+.profile-grid>button>.icon,.patient-profile-screen .profile-grid>button>.original-profile-icon{font-size:2.8cqw!important;color:#ff5363}
+.profile-grid>button>span:last-child{font-size:1.75cqw;line-height:1.3;text-align:center}
+/* Record lists (Allergy, Vital, Prescription, Mobility Aid, ...) */
+.record-row article{height:auto!important;align-items:flex-start;position:relative;padding:1.8cqw 1.8cqw 1.8cqw 2.4cqw}
+.record-row article>.icon{color:#009b9d;align-self:center;font-size:3.8cqw!important}
+.record-row p{font-size:1.82cqw;margin:0.34cqw 0}
+.record-actions{position:absolute;top:2.16cqw;right:2.43cqw;display:flex;gap:1.08cqw}
+.record-actions button{background:#fff;border:1px solid #009b9d;color:#009b9d;border-radius:4.05cqw;font-size:1.62cqw;padding:0.68cqw 2.16cqw;cursor:pointer}
+.record-actions button.danger{border-color:#ff5363;color:#ff5363}
+.record-screen .empty{margin-top:12cqw}
+/* Routine */
+.routine-screen{padding:0 1.35cqw}
+.routine-table{width:89.1cqw;border-collapse:collapse;font-size:1.89cqw;margin:1.35cqw 0 0}
+.routine-table th{background:#009395;color:#fff;font-weight:700;padding:1.35cqw;border:1px solid #fff}
+.routine-table td{padding:1.22cqw 1.35cqw;border:1px solid #ddd}
+.routine-note{color:#ff5363;font-size:1.55cqw;text-align:center;width:89.1cqw;margin:2.03cqw 0}
+/* Activity preference (chips) */
+.preference-old .pref-group{padding:0 2.7cqw}
+.preference-old .pref-group h3{font-size:2.16cqw;font-weight:600;margin:3.24cqw 0 1.62cqw}
+.preference-old .pref-group div{display:flex;flex-wrap:wrap;gap:1.35cqw}
+.pref-chip{font-size:1.69cqw;padding:1.49cqw 1.76cqw;border-radius:0.81cqw;background:#efefef;color:#484848}
+.pref-chip.pref-liked{background:#cce8e9}
+.pref-chip.pref-disliked{background:#fde0e3}
+/* Activity overview */
+.overview-old{padding:2.03cqw 2.43cqw}
+.overview-person{display:flex;align-items:center;gap:1.89cqw;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.overview-person img{width:6.08cqw;height:6.08cqw;border-radius:50%;object-fit:cover}
+.overview-person strong{display:block;font-size:1.89cqw}
+.overview-person small{font-size:1.35cqw}
+.overview-old .overview-intro{font-size:1.55cqw;color:#666;margin:1.89cqw 0}
+.overview-actions{display:flex;gap:1.08cqw}
+.overview-actions button{flex:1;background:#009395;color:#fff;border:0;border-radius:0.81cqw;font-size:1.62cqw;font-weight:600;padding:1.89cqw 1.35cqw;cursor:pointer}
+.overview-old .overview-section h3{font-size:2.03cqw;margin:2.7cqw 0 1.35cqw}
+.overview-search{width:100%;border:1px solid #e5e5e5;border-radius:0.68cqw;font-size:1.62cqw;padding:1.35cqw 1.62cqw;margin-bottom:1.62cqw}
+.overview-chips{display:flex;gap:0.81cqw;margin-bottom:1.62cqw}
+.overview-chips .chip{font-size:1.49cqw;padding:1.08cqw 1.49cqw}
+.overview-old .preference-record{height:auto!important;min-height:0!important;border-radius:0.81cqw;padding:1.49cqw 1.62cqw!important;margin-bottom:0.81cqw}
+.overview-old .preference-record strong{display:block;font-size:1.76cqw}
+.overview-old .preference-record small{font-size:1.35cqw;color:#999}
+/* Schedule week buttons */
+.week-saved{font-size:1.49cqw;color:#666;margin:1.35cqw 1.35cqw 0.81cqw}
+.week-buttons{display:flex;gap:0.81cqw;padding:0 1.35cqw}
+.week-buttons button{flex:1;border:0;border-radius:4.05cqw;background:#8d8d8d;color:#fff;font-weight:700;font-size:1.76cqw;padding:1.49cqw;cursor:pointer}
+.week-buttons button.active{background:#009395}
+/* Patient history */
+.history-screen{padding:2.7cqw 4.05cqw}
+.history-screen h3{font-size:2.03cqw;margin:0 0 0.81cqw}
+.history-sub{font-size:1.49cqw;color:#777;margin:0.27cqw 0}
+.history-row{border-bottom:1px solid #eee;padding:1.89cqw 0}
+.history-row p{font-size:1.69cqw;margin:0 0 0.54cqw}
+.history-row small{display:block;font-size:1.35cqw;color:#999}
+/* Today's Medication, Ad Hoc preview, Centre medication courses */
+.centre-page{padding:2.7cqw}
+.centre-page h3{font-size:2.36cqw;margin:0 0 1.08cqw}
+.centre-top{display:flex;justify-content:space-between;align-items:center;font-size:2.03cqw}
+.centre-top .chip{font-size:1.49cqw}
+.centre-hint{font-size:1.55cqw;color:#666;margin:0.81cqw 0 1.89cqw}
+.centre-chips{display:flex;gap:0.81cqw;margin-bottom:1.89cqw}
+.centre-chips .chip{font-size:1.49cqw;padding:0.94cqw 1.49cqw}
+.centre-search{display:flex;gap:1.08cqw;margin-bottom:1.89cqw}
+.centre-search input,.centre-input{flex:1;width:100%;border:1px solid #ddd;border-radius:0.68cqw;padding:1.35cqw;font-size:1.62cqw}
+.centre-search .app-button,.centre-load,.centre-pager .app-button{font-size:1.55cqw;padding:1.35cqw 2.16cqw;min-height:0;border-radius:0.68cqw}
+.centre-empty{font-size:1.62cqw;color:#666}
+.centre-label{font-size:1.62cqw;font-weight:600;margin:2.16cqw 0 0.81cqw}
+.centre-banner{background:#cce8e9;color:#2f6f70;font-size:1.55cqw;padding:1.62cqw;border-radius:0.68cqw;margin-top:1.89cqw}
+.course-row{background:#2f6f70;color:#fff;font-size:1.62cqw;padding:1.49cqw 1.89cqw;margin-bottom:0.54cqw;border-radius:0.41cqw}
+.centre-pager{display:flex;align-items:center;gap:1.62cqw;font-size:1.55cqw;margin-top:1.89cqw}
+/* Notifications: tabs, error banner and retry, as the old app shows them */
+.notifications-old{display:flex;flex-direction:column;align-items:center;min-height:100%}
+.notif-tabs{display:flex;width:100%;border-bottom:1px solid #e5e5e5}
+.notif-tabs button{flex:1;background:#fff;border:0;border-bottom:.3cqw solid transparent;font-size:1.45cqw;color:#484848;padding:1.9cqw 0 1.6cqw;cursor:pointer}
+.notif-tabs button.selected{color:#009395;border-bottom-color:#009395}
+.notif-error{display:flex;align-items:center;gap:.8cqw;background:#ffcdd0;color:#484848;font-size:1.45cqw;padding:1.1cqw 1.4cqw;border-radius:.3cqw;margin:2.2cqw 0 0}
+.notif-error .icon{color:#b42318}
+.notif-retry{margin-top:auto;margin-bottom:4cqw;border-radius:4cqw;font-size:1.8cqw;font-weight:700;padding:1.2cqw 1.3cqw;min-height:0}
+.guardian-locked{font-size:1.3cqw;padding:2cqw;color:#484848}
+.notifications-old .notif-retry{margin-top:58cqw;margin-bottom:0}
+.routine-screen table.routine-table{width:89.1cqw!important;min-width:0!important;table-layout:auto}
+.routine-screen table.routine-table td,.routine-screen table.routine-table th{height:auto!important;padding:1.22cqw 1.35cqw!important;font-size:1.89cqw!important;line-height:1.3!important;vertical-align:middle}
+.routine-screen .profile-header{padding:2.5cqw 0}
+.record-actions button{opacity:1!important;font-weight:500;background:#fff!important;color:#009b9d!important}
+.record-actions button.danger{color:#ff5363!important}
+
+.history-screen{padding:2.5cqw 8cqw;max-width:80cqw}
+.overview-person img{width:6.5cqw;height:6.5cqw}
+.routine-screen table.routine-table td,.routine-screen table.routine-table th{font-size:1.6cqw!important;padding:1.1cqw 1.2cqw!important}
+.routine-screen table.routine-table{width:66cqw!important}
+.routine-note{width:66cqw}

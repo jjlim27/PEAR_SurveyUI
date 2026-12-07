@@ -1,6 +1,10 @@
-// Mobile-facing roles verified against WelcomeScreen and ResetPasswordScreen.
-export const ROLES = ['Supervisor', 'Guardian', 'Doctor', 'Caregiver', 'Nurse'];
+// Only these roles can sign in to the mobile app (mobileAccess.js in the original).
+export const ROLES = ['Supervisor', 'Doctor', 'Caregiver'];
 export const permissions = (role) => ({
+  todayMedication: ['Supervisor', 'Caregiver'].includes(role),
+  centreTools: role === 'Supervisor',
+  socialEdit: role === 'Supervisor',
+  guardianEdit: ['Supervisor', 'Caregiver'].includes(role),
   config: role === 'Supervisor',
   routine: ['Supervisor', 'Guardian', 'Caregiver'].includes(role),
   overview: ['Supervisor', 'Caregiver'].includes(role),
@@ -54,6 +58,42 @@ export const CARDS = [
   ['Activity Routine', 'clock', 'routine'], ['Schedule', 'calendar'],
   ['Activity Overview', 'view-list', 'overview'], ['Activity Preference', 'dumbbell', 'preferences'],
   ['Photo Album', 'image'], ['Holiday', 'umbrella-beach'], ['Mobility Aids', 'wheelchair-accessibility'], ["Doctor's Note", 'doctor', 'notes'],
+  ['History', 'history'],
+];
+// Screen titles used by the original navigators.
+export const TITLES = {
+  Prescriptions: 'Prescription', 'Activity Routine': 'Routine', 'Activity Preference': 'Preference', 'Mobility Aids': 'Mobility Aid',
+  History: 'Patient history', "Doctor's Note": 'Doctor Note', 'Edit Patient Information': 'Edit Patient Info', 'Edit Guardian(s) Information': 'Edit Patient Guardian',
+  'Edit Social History': 'Edit Patient Social History', 'Patient Information': 'Patient Particulars',
+};
+// Fictional record fixtures for the list screens (layout only).
+export const RECORDS = {
+  Allergy: { icon: 'hand-back-right', search: 'Search by Allergy', count: 'allergy', actions: ['Edit', 'Delete'], rows: [
+    ['14-APR-2026', '06:45 PM', 'Tree nuts', 'Diarrhoea'], ['14-APR-2026', '06:45 PM', 'Tree nuts', 'Vomiting'], ['14-APR-2026', '06:45 PM', 'Tree nuts', 'Sneezing'],
+    ['14-APR-2026', '06:45 PM', 'Tree nuts', 'Nausea'], ['14-APR-2026', '06:45 PM', 'Peanuts', 'Nausea'], ['02-MAR-2026', '10:15 AM', 'Shellfish', 'Rash'],
+  ].map(([d, t, a, r]) => [['Date', d], ['Time', t], ['Allergic To', a], ['Reaction', r], ['Notes', 'Patient has severe reactions']]) },
+  Vital: { icon: 'heart-pulse', search: 'Search by Date', count: 'vital', actions: ['Delete'], rows: [['97%', 'No'], ['99%', 'No'], ['96%', 'Yes'], ['98%', 'No']].map(([o, m]) => [
+    ['Temperature', '°C'], ['Systolic BP', 'mmHg'], ['Diastolic BP', 'mmHg'], ['Heart Rate', 'bpm'], ['SpO2', o], ['Blood Sugar', 'mg/dL'], ['Height', 'cm'], ['Weight', 'kg'], ['After Meal', m], ['Remarks', ''], ['Created', ''],
+  ]) },
+  Prescriptions: { icon: 'bottle-tonic-plus', search: 'Search by Drug Name', count: 'prescription', actions: ['Delete'], rows: [['Prescription 21', '1 tablet'], ['Prescription 24', '2 tablets'], ['Prescription 27', '1 capsule']].map(([n, d]) => [
+    ['Date', '14-APR-2026'], ['Time', '06:45 PM'], ['Drug Name', n], ['Dosage', d], ['Frequency Per Day', '1'], ['Instruction', 'Test instruction'], ['Start Date', '14-APR-2026'], ['End Date', '30-APR-2026'], ['After Meal', 'Yes'], ['Remarks', 'Prescription remarks'], ['Chronic', 'Unspecified'],
+  ]) },
+  'Mobility Aids': { icon: 'wheelchair-accessibility', search: 'Search by Mobility Aid', count: 'mobility aid', actions: ['Edit', 'Delete'], rows: [1, 2, 3, 4, 5, 6].map(() => [
+    ['Mobility Aid', ''], ['Remarks', ''], ['Condition', 'Not Recovered'], ['Date', '21-JAN-2026'],
+  ]) },
+  'Problem Log': { icon: 'alert', search: 'Search by Description', count: 'problem log', actions: [], rows: [] },
+  'Medical History': { icon: 'clipboard-text', search: 'Search by Details', count: 'medical history', actions: [], rows: [] },
+  Holiday: { icon: 'umbrella-beach', search: 'Search by Country', count: 'holidays', actions: [], rows: [] },
+};
+export const ROUTINE = [['board game AM', 'Monday', '09:00:00', '09:30:00'], ['ART & CRAFT AM', 'Monday', '09:00:00', '10:00:00'], ['luNch aGaiN', 'Monday', '12:00:00', '12:30:00'], ['Puzzle Afternoon', 'Tuesday, Thursday', '12:00:00', '13:00:00']];
+export const PREFERENCE_GROUPS = [
+  ['Liked Activities', 'liked', ['tablet game', 'ART & CRAFT AM']],
+  ['Neutral Activities', 'neutral', ['Vital Check AM', 'Simple exercise PM', 'sing along AM', 'REMINISCENCE', 'reminiscence PM', 'physio Mon 11am', 'physio Tue 11am', 'physio Wed 2pm', 'physio Thu 130pm', 'physio Thu 230pm', 'physio Thu 330pm', 'Vital check PM', 'sing along PM', 'Sort Cards', 'Puzzle Time', 'Music Listening', 'Newspaper Reading']],
+  ['Disliked Activities', 'disliked', ['tee break', 'BOARD GAME', 'BOARD GAME PM', 'ART & CRAFT']],
+];
+export const HISTORY = [
+  'Created medication SALBUTAMOL for patient', 'Updated activity preference: Puzzle Time marked as liked', 'Created highlight for new prescription', 'Updated social history',
+  'Deleted mobility aid record', 'Created doctor note', 'Updated patient preferred language', 'Created vital record', 'Updated allergy reaction', 'Created activity exclusion',
 ];
 export const PERSONAL_FIELDS = ['First Name', 'Last Name', 'Preferred Name', 'NRIC|sensitive', 'Date of Birth|date', 'Gender|radio|Male,Female', 'Address', 'Temporary Address?', 'Home Telephone No.?', 'Mobile No.?'];
 export const ADD_PATIENT_FIELDS = ['First Name', 'Last Name', 'Preferred Name', 'Preferred Language|select|Not to tell,English,Mandarin,Malay,Tamil,Hokkien,Cantonese', 'NRIC|sensitive', 'Date of Birth|date', 'Gender|radio|Male,Female', 'Address', 'Temporary Address?', 'Home Telephone No.?', 'Mobile No.?', 'Respite Care|radio|Yes,No', 'Start Date|date'];
